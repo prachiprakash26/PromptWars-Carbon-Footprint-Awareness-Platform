@@ -53,6 +53,17 @@ with tab_electric:
     st.markdown("### Electricity & Clean Energy")
     st.write("Input your monthly electricity metrics and clean energy shares:")
     
+    electricity_region = st.selectbox(
+        "Your Grid Region",
+        options=["IN", "US", "EU", "GLOBAL"],
+        format_func=lambda x: {
+            "IN": "India (0.820 kg CO2/kWh)",
+            "US": "United States (0.370 kg CO2/kWh)",
+            "EU": "Europe (0.230 kg CO2/kWh)",
+            "GLOBAL": "Global Average (0.475 kg CO2/kWh)"
+        }[x],
+        help="Select the regional power grid context that supplies your home electricity."
+    )
     electricity_monthly_kwh = st.number_input("Electricity Consumption (kWh/month)", min_value=0, max_value=5000, value=200, step=10, help="Monthly electricity usage in kilowatt-hours as shown on your power bill.")
     electricity_solar_pct = st.slider("Solar Power Share (% of total electricity)", 0, 100, 0, help="Percentage of electricity sourced from clean residential solar panels.")
 
@@ -90,6 +101,7 @@ if st.button("📊 Calculate & Log Footprint", type="primary", help="Execute emi
         "flights_annual_km": flights_annual_km,
         "electricity_monthly_kwh": electricity_monthly_kwh,
         "electricity_solar_pct": electricity_solar_pct,
+        "electricity_region": electricity_region,
         "food_diet_type": food_diet_type,
         "shopping_items_annual": shopping_items_annual
     }

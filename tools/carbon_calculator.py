@@ -108,7 +108,7 @@ class CarbonCalculator:
             annual_emissions += distance * factor
         return round(annual_emissions, 2)
 
-    def calculate_electricity(self, monthly_kwh: float, solar_pct: float = 0.0) -> float:
+    def calculate_electricity(self, monthly_kwh: float, solar_pct: float = 0.0, region: str = "IN") -> float:
         """Calculate annual electricity emissions in kg CO2/year.
         
         Formula: Monthly kWh * 12 months * ((solar_pct * solar_factor) + ((1 - solar_pct) * grid_factor))
@@ -116,8 +116,16 @@ class CarbonCalculator:
         solar_pct_decimal = min(max(solar_pct / 100.0, 0.0), 1.0)
         grid_pct_decimal = 1.0 - solar_pct_decimal
         
-        grid_factor = self.get_factor("electricity", "grid")
+        region_key = f"grid_{region.lower()}"
+        grid_factor = self.get_factor("electricity", region_key)
+        if grid_factor == 0.0:
+            grid_factor = self.get_factor("electricity", "grid_global")
+            if grid_factor == 0.0:
+                grid_factor = 0.475  # hardcoded fallback
+                
         solar_factor = self.get_factor("electricity", "solar")
+        if solar_factor == 0.0:
+            solar_factor = 0.045  # fallback
         
         blended_factor = (solar_pct_decimal * solar_factor) + (grid_pct_decimal * grid_factor)
         annual_emissions = monthly_kwh * 12 * blended_factor
@@ -152,18 +160,9 @@ class CarbonCalculator:
             "flights_annual_km": {"domestic": 1000.0, "international": 2000.0},
             "electricity_monthly_kwh": 300.0,
             "electricity_solar_pct": 20.0,
+            "electricity_region": "IN",
             "food_diet_type": "vegetarian",
             "shopping_items_annual": {"clothing": 12, "electronics": 2, "household": 10}
-        }
-        
-        Returns:
-        {
-            "transportation": float (includes land and flights),
-            "electricity": float,
-            "food": float,
-            "shopping": float,
-            "total_kg_co2": float,
-            "largest_source": str
         }
         """
         transport_land = self.calculate_land_transport(input_data.get("transport_weekly_km", {}))
@@ -172,7 +171,8 @@ class CarbonCalculator:
         
         electricity = self.calculate_electricity(
             input_data.get("electricity_monthly_kwh", 0.0),
-            input_data.get("electricity_solar_pct", 0.0)
+            input_data.get("electricity_solar_pct", 0.0),
+            input_data.get("electricity_region", "IN")
         )
         
         food = self.calculate_food(input_data.get("food_diet_type", "vegetarian"))

@@ -145,7 +145,7 @@ if "supervisor_agent" not in st.session_state:
 
 # Sidebar: User Profile management
 st.sidebar.markdown("### 🌱 User Profile")
-username_input = st.sidebar.text_input("Username", value="EcoWarrior").strip()
+username_input = st.sidebar.text_input("Username", value="EcoWarrior", help="Enter your profile name.").strip()
 
 if username_input:
     user = st.session_state.db.get_or_create_user(username_input)
@@ -158,7 +158,8 @@ if username_input:
         min_value=5.0,
         max_value=50.0,
         value=float(user["target_reduction"]),
-        step=1.0
+        step=1.0,
+        help="Specify the target carbon reduction percentage you wish to track."
     )
     if target_reduction != float(user["target_reduction"]):
         st.session_state.db.update_user_target(user["id"], target_reduction)
@@ -169,19 +170,28 @@ else:
     st.sidebar.warning("Please enter a username to sign in.")
     st.session_state.current_user = None
 
-# Main Landing Page Content
-st.markdown("""
-    <div class="header-container">
-        <h1 class="header-title">CarbonMind AI</h1>
-        <p class="header-subtitle">Your Agentic AI Sustainability Coach & Carbon Reduction Companion</p>
-    </div>
-""", unsafe_allow_html=True)
+# Sidebar: Language & Region selectbox (Accessibility for diverse users & environments)
+st.sidebar.markdown("### 🌐 Localization & Context")
+app_lang = st.sidebar.selectbox(
+    "Language / भाषा", 
+    ["English", "Hindi (हिंदी)"], 
+    help="Select the interface language for accessibility."
+)
+st.session_state.language = app_lang
 
-col1, col2 = st.columns([2, 1])
+app_region = st.sidebar.selectbox(
+    "Baseline Grid Region", 
+    ["India", "USA", "Europe", "Global"], 
+    help="Select your geographical region to load localized electrical grid emission factors."
+)
+st.session_state.region = app_region
 
-with col1:
-    st.markdown("""
-        ### Welcome to the future of carbon footprint awareness!
+# Translation Mappings
+LOCALES = {
+    "English": {
+        "subtitle": "Your Agentic AI Sustainability Coach & Carbon Reduction Companion",
+        "welcome_title": "### Welcome to the future of carbon footprint awareness!",
+        "welcome_body": """
         **CarbonMind AI** is an intelligent multi-agent platform designed to help you analyze, understand, and reduce your greenhouse gas emissions. 
         Instead of acting as a simple Q&A chatbot, CarbonMind orchestrates specialized agents to deliver personalized, explainable, and scientifically accurate sustainability coaching.
         
@@ -192,14 +202,56 @@ with col1:
         * 💬 **Orchestrated Coaching Chat**: Conversational AI coached by our **Supervisor Agent** routing requests to specialized agents.
         * 🎯 **Goal Tracker**: Define and update measurable carbon target reductions over time.
         * 🧾 **Bill Upload Analyzer**: Upload utility bills in PDF to extract consumption numbers automatically.
-    """)
-    
-    st.markdown("### How to get started:")
-    st.info("👈 Use the **sidebar** to input your username, set your annual carbon reduction targets, and navigate to the other modules!")
+        """,
+        "how_to": "### How to get started:",
+        "how_to_body": "👈 Use the **sidebar** to input your username, set your annual carbon reduction targets, and navigate to the other modules!",
+        "sidebar_warning": "⚠️ **Gemini API Key missing in environment variables!** CarbonMind AI is running in **Offline Demonstration Mode** with simulated intelligence. For active live agentic coaching, please configure the `GEMINI_API_KEY` in a local `.env` file.",
+        "sidebar_success": "⚡ **Gemini Agentic Network Connected!** Live coaching is active."
+    },
+    "Hindi (हिंदी)": {
+        "subtitle": "आपका एजेंटिक सस्टेनेबिलिटी कोच और कार्बन रिडक्शन साथी",
+        "welcome_title": "### कार्बन फुटप्रिंट जागरूकता के भविष्य में आपका स्वागत है!",
+        "welcome_body": """
+        **कार्बनमाइंड AI** एक बुद्धिमान मल्टी-एजेंट प्लेटफ़ॉर्म है जो आपके ग्रीनहाउस गैस उत्सर्जन का विश्लेषण करने, समझने और कम करने में आपकी मदद करने के लिए डिज़ाइन किया गया है।
+        एक साधारण Q&A चैटबॉट के रूप में कार्य करने के बजाय, कार्बनमाइंड व्यक्तिगत, व्याख्यात्मक और वैज्ञानिक रूप से सटीक सस्टेनेबिलिटी कोचिंग प्रदान करने के लिए विशेष एजेंटों को ऑर्केस्ट्रेट करता है।
+        
+        #### मुख्य क्षमताएं:
+        * 📊 **स्मार्ट डैशबोर्ड**: अपने कार्बन उत्सर्जन का विवरण, श्रेणीगत रुझान और लक्ष्यों की प्रगति देखें।
+        * 🧮 **कार्बन फुटप्रिंट कैलकुलेटर**: अपनी दैनिक आदतों को दर्ज करके सटीक कार्बन उत्सर्जन की गणना करें।
+        * 🔮 **परिदृश्य सिम्युलेटर**: अपने बचत का अनुमान लगाने के लिए "क्या-अगर" प्रश्न (जैसे कि ईवी या सौर पैनलों पर स्विच करना) पूछें।
+        * 💬 **ऑर्केस्ट्रेटेड कोचिंग चैट**: हमारे **सुपरवाइज़र एजेंट** द्वारा मार्गदर्शित बातचीत जो विशिष्ट एजेंटों को अनुरोध भेजती है।
+        * 🎯 **लक्ष्य ट्रैकर**: समय के साथ औसत कार्बन कमी लक्ष्यों को परिभाषित और ट्रैक करें।
+        * 🧾 **बिल अपलोड विश्लेषक**: बिजली खपत के आंकड़े निकालने के लिए उपयोगिता बिलों (पीडीएफ) को अपलोड करें।
+        """,
+        "how_to": "### शुरुआत कैसे करें:",
+        "how_to_body": "👈 अपने उपयोगकर्ता नाम दर्ज करने, कमी लक्ष्यों को सेट करने और अन्य मॉड्यूल पर नेविगेट करने के लिए **साइडबार** का उपयोग करें!",
+        "sidebar_warning": "⚠️ **पर्यावरण चरों में जेमिनी API की कुंजी गायब है!** कार्बनमाइंड AI सिम्युलेटेड इंटेलिजेंस के साथ **ऑफ़लाइन प्रदर्शन मोड** में चल रहा है। लाइव कोचिंग के लिए, कृपया `.env` फ़ाइल में `GEMINI_API_KEY` कॉन्फ़िगर करें।",
+        "sidebar_success": "⚡ **जेमिनी एजेंटिक नेटवर्क कनेक्टेड!** लाइव कोचिंग सक्रिय है।"
+    }
+}
+
+# Resolve selected translation
+text_dict = LOCALES[app_lang]
+
+# Main Landing Page Content
+st.markdown(f"""
+    <div class="header-container">
+        <h1 class="header-title">CarbonMind AI</h1>
+        <p class="header-subtitle">{text_dict['subtitle']}</p>
+    </div>
+""", unsafe_allow_html=True)
+
+col1, col2 = st.columns([2, 1])
+
+with col1:
+    st.markdown(text_dict["welcome_title"])
+    st.markdown(text_dict["welcome_body"])
+    st.markdown(text_dict["how_to"])
+    st.info(text_dict["how_to_body"])
 
 with col2:
     st.markdown("### 🤖 Multi-Agent Orchestration Flow")
-    st.image("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop", caption="CarbonMind Agent Matrix", use_container_width=True)
+    st.image("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop", caption="CarbonMind Agent Matrix")
     
     st.markdown("""
         <div class="card">
@@ -211,6 +263,6 @@ with col2:
 
 # Verification check for .env
 if not os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY") == "YOUR_KEY":
-    st.warning("⚠️ **Gemini API Key missing in environment variables!** CarbonMind AI is running in **Offline Demonstration Mode** with simulated intelligence. For active live agentic coaching, please configure the `GEMINI_API_KEY` in a local `.env` file.")
+    st.warning(text_dict["sidebar_warning"])
 else:
-    st.success("⚡ **Gemini Agentic Network Connected!** Live coaching is active.")
+    st.success(text_dict["sidebar_success"])

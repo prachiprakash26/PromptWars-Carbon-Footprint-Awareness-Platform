@@ -9,7 +9,10 @@ transportation,train,0.041,kg CO2/km,National rail emissions per passenger-km
 transportation,metro,0.035,kg CO2/km,Metro/Subway emissions per passenger-km
 flight,domestic,0.255,kg CO2/km,Short-haul domestic flight per passenger-km
 flight,international,0.195,kg CO2/km,Long-haul international flight per passenger-km
-electricity,grid,0.820,kg CO2/kWh,Grid electricity average emission factor
+electricity,grid_in,0.820,kg CO2/kWh,India Grid average emission factor
+electricity,grid_us,0.370,kg CO2/kWh,USA Grid average emission factor
+electricity,grid_eu,0.230,kg CO2/kWh,Europe Grid average emission factor
+electricity,grid_global,0.475,kg CO2/kWh,Global Grid average emission factor
 electricity,solar,0.045,kg CO2/kWh,Solar lifecycle emission factor
 food,vegan,1.5,kg CO2/day,Vegan diet emissions per day
 food,vegetarian,2.5,kg CO2/day,Vegetarian diet emissions per day
