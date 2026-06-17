@@ -1,0 +1,20 @@
+category,item,value,unit,description
+transportation,petrol_car,0.192,kg CO2/km,Petrol Car emissions per km
+transportation,diesel_car,0.171,kg CO2/km,Diesel Car emissions per km
+transportation,electric_car,0.053,kg CO2/km,Electric Car average grid emissions per km
+transportation,hybrid_car,0.109,kg CO2/km,Hybrid Car emissions per km
+transportation,motorcycle,0.103,kg CO2/km,Motorcycle or Scooter emissions per km
+transportation,bus,0.105,kg CO2/km,Average bus emissions per passenger-km
+transportation,train,0.041,kg CO2/km,National rail emissions per passenger-km
+transportation,metro,0.035,kg CO2/km,Metro/Subway emissions per passenger-km
+flight,domestic,0.255,kg CO2/km,Short-haul domestic flight per passenger-km
+flight,international,0.195,kg CO2/km,Long-haul international flight per passenger-km
+electricity,grid,0.820,kg CO2/kWh,Grid electricity average emission factor
+electricity,solar,0.045,kg CO2/kWh,Solar lifecycle emission factor
+food,vegan,1.5,kg CO2/day,Vegan diet emissions per day
+food,vegetarian,2.5,kg CO2/day,Vegetarian diet emissions per day
+food,pescatarian,3.8,kg CO2/day,Pescatarian diet emissions per day
+food,meat_heavy,7.2,kg CO2/day,Meat-heavy diet emissions per day
+shopping,clothing,15.0,kg CO2/item,Average carbon footprint of a new clothing item
+shopping,electronics,80.0,kg CO2/item,Average carbon footprint of a new electronic device
+shopping,household,5.0,kg CO2/item,Average carbon footprint of a household item
