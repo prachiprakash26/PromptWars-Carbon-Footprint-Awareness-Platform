@@ -16,12 +16,19 @@ calculator = st.session_state.calculator
 
 st.write("Upload your monthly electricity bill in PDF format. CarbonMind will automatically parse the consumption units (kWh) and bill cost, estimate your emissions, and help you log them.")
 
-uploaded_file = st.file_uploader("Upload Utility Bill (PDF)", type=["pdf"])
+uploaded_file = st.file_uploader(
+    "Upload Utility Bill (PDF)", 
+    type=["pdf"],
+    help="Select a PDF electricity statement from your local disk to parse energy consumption metrics."
+)
 
 # Sample demo option
 st.markdown("---")
 st.write("💡 **Don't have a PDF bill on hand?** Click the button below to simulate uploading a standard utility statement.")
-use_sample = st.button("📄 Try with Sample Bill (Simulation)")
+use_sample = st.button(
+    "📄 Try with Sample Bill (Simulation)",
+    help="Simulate parsing an electricity statement with dummy energy consumption and cost variables."
+)
 
 parsed_data = None
 bill_text_source = None
@@ -103,7 +110,7 @@ if parsed_data:
             # Calculate annual emissions based on this monthly usage (kWh * 12 months)
             annual_emissions = calculator.calculate_electricity(units_val, 0.0)
             st.markdown(f"""
-                <div class="card" style="border: 1px solid #00f2fe;">
+                <div class="card" style="border: 1px solid #11998e;">
                     <h4>🌎 Carbon Footprint Analysis</h4>
                     <p>**Estimated annual footprint:** {annual_emissions:,.1f} kg CO2</p>
                     <p>Based on Grid Average factor of 0.82 kg CO2/kWh.</p>
@@ -113,7 +120,11 @@ if parsed_data:
         # Log this to user footprint
         st.write("Would you like to log this electricity footprint to your profile assessments?")
         
-        if st.button("📝 Commit Electricity Footprint", type="primary"):
+        if st.button(
+            "📝 Commit Electricity Footprint", 
+            type="primary",
+            help="Commit and save this parsed electricity carbon emission log to your profile assessments."
+        ):
             # Construct partial footprint template
             # For simplicity, we keep other categories average or 0
             input_data = {

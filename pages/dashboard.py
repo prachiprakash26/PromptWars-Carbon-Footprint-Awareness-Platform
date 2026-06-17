@@ -8,22 +8,23 @@ from datetime import datetime
 st.markdown("""
     <style>
     .metric-card {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+        color: var(--text-color, #ffffff);
+        border: 1px solid rgba(128, 128, 128, 0.35);
         border-radius: 12px;
         padding: 20px;
         text-align: center;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
     .score-value {
         font-size: 3rem;
         font-weight: 700;
-        color: #38ef7d;
+        color: #11998e;
     }
     .emissions-value {
         font-size: 2.5rem;
         font-weight: 700;
-        color: #00f2fe;
+        color: #00b4db;
     }
     </style>
 """, unsafe_allow_html=True)

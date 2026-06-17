@@ -26,12 +26,12 @@ def inject_custom_css():
         
         /* Premium Gradient Header */
         .header-container {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            background: linear-gradient(135deg, #11998e 0%, #1f8045 100%);
             padding: 2.5rem;
             border-radius: 16px;
             margin-bottom: 2rem;
             color: white;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
         }
         
         .header-title {
@@ -39,72 +39,69 @@ def inject_custom_css():
             font-weight: 700;
             margin: 0;
             color: #ffffff !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
         }
         
         .header-subtitle {
             font-size: 1.2rem;
-            font-weight: 300;
+            font-weight: 400;
             margin-top: 0.5rem;
-            opacity: 0.9;
+            opacity: 0.95;
+            color: #f0f0f0 !important;
         }
         
-        /* Glassmorphism Cards */
+        /* High-Contrast Theme-Aware Cards */
         .card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+            color: var(--text-color, #ffffff);
+            border: 1px solid rgba(128, 128, 128, 0.35);
             border-radius: 16px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease-in-out;
         }
         
         .card:hover {
-            transform: translateY(-4px);
-            border: 1px solid rgba(56, 239, 125, 0.3);
-            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+            transform: translateY(-2px);
+            border: 1px solid #11998e;
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.15);
         }
         
-        /* Highlight labels */
+        /* Highlight labels with optimal contrast */
         .metric-label {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #888888;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.8;
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
         
         .metric-value {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 700;
-            color: #38ef7d;
-        }
-        
-        /* Custom sidebar styling */
-        .sidebar .sidebar-content {
-            background-image: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+            color: #11998e;
         }
         
         /* Agent badges */
         .agent-badge {
-            background-color: rgba(56, 239, 125, 0.15);
-            color: #38ef7d;
-            padding: 4px 12px;
+            background-color: rgba(17, 153, 142, 0.15);
+            color: #11998e;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            border: 1px solid rgba(56, 239, 125, 0.3);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid rgba(17, 153, 142, 0.45);
             display: inline-block;
             margin-right: 5px;
             margin-bottom: 5px;
         }
         
         .supervisor-badge {
-            background-color: rgba(0, 242, 254, 0.15);
-            color: #00f2fe;
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            background-color: rgba(0, 180, 219, 0.15);
+            color: #00b4db;
+            border: 1px solid rgba(0, 180, 219, 0.45);
         }
         </style>
     """, unsafe_allow_html=True)

@@ -63,14 +63,23 @@ with col_sim1:
     st.markdown("#### 🛠️ Modify Parameters")
     
     # Sim Sliders
-    sim_transport_reduction = st.slider("Reduce vehicle travel distance by (%)", 0, 100, 0, step=5)
-    sim_solar_share = st.slider("Increase solar electricity share to (%)", int(solar_pct), 100, int(solar_pct))
+    sim_transport_reduction = st.slider(
+        "Reduce vehicle travel distance by (%)", 
+        0, 100, 0, step=5,
+        help="Simulate reducing your weekly driving or public transit travel distance by this percentage."
+    )
+    sim_solar_share = st.slider(
+        "Increase solar electricity share to (%)", 
+        int(solar_pct), 100, int(solar_pct),
+        help="Simulate the transition from utility grid power to clean residential solar panels."
+    )
     
     diet_options = ["vegan", "vegetarian", "pescatarian", "meat_heavy"]
     sim_diet = st.selectbox(
         "Change diet to:", 
         options=diet_options,
-        index=diet_options.index(diet)
+        index=diet_options.index(diet),
+        help="Choose a simulated food diet configuration to project its carbon offsets."
     )
     
     # Perform math calculations for the parameters
@@ -99,8 +108,8 @@ with col_sim2:
     sim_vals = [simulated_transport, simulated_electricity, simulated_food, simulated_shopping]
     
     fig = go.Figure(data=[
-        go.Bar(name='Current (Baseline)', x=categories, y=baseline_vals, marker_color='#00f2fe'),
-        go.Bar(name='Simulated', x=categories, y=sim_vals, marker_color='#38ef7d')
+        go.Bar(name='Current (Baseline)', x=categories, y=baseline_vals, marker_color='#00b4db'),
+        go.Bar(name='Simulated', x=categories, y=sim_vals, marker_color='#11998e')
     ])
     
     fig.update_layout(
@@ -119,9 +128,9 @@ col_card1, col_card2 = st.columns(2)
 with col_card1:
     st.markdown(f"""
         <div class="card" style="text-align: center;">
-            <div style="font-size: 0.9rem; color: #888;">Annual Carbon Saved</div>
-            <div style="font-size: 2.2rem; font-weight: 700; color: #38ef7d;">{diff:,.1f} kg CO2</div>
-            <div style="font-size: 0.8rem; color: #aaa;">Equivalent to planting {int(diff/22)} trees!</div>
+            <div style="font-size: 0.95rem; color: var(--text-color); opacity: 0.8;">Annual Carbon Saved</div>
+            <div style="font-size: 2.2rem; font-weight: 700; color: #11998e;">{diff:,.1f} kg CO2</div>
+            <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">Equivalent to planting {int(diff/22)} trees!</div>
         </div>
     """, unsafe_allow_html=True)
 with col_card2:
@@ -129,14 +138,14 @@ with col_card2:
     financial_savings = diff * 8.5
     st.markdown(f"""
         <div class="card" style="text-align: center;">
-            <div style="font-size: 0.9rem; color: #888;">Estimated Financial Savings</div>
-            <div style="font-size: 2.2rem; font-weight: 700; color: #00f2fe;">₹{financial_savings:,.2f} / yr</div>
-            <div style="font-size: 0.8rem; color: #aaa;">Based on average fuel/electricity tariff offsets</div>
+            <div style="font-size: 0.95rem; color: var(--text-color); opacity: 0.8;">Estimated Financial Savings</div>
+            <div style="font-size: 2.2rem; font-weight: 700; color: #00b4db;">₹{financial_savings:,.2f} / yr</div>
+            <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">Based on average fuel/electricity tariff offsets</div>
         </div>
     """, unsafe_allow_html=True)
 
 # Save manual simulation run
-if st.button("💾 Save Simulation Run"):
+if st.button("💾 Save Simulation Run", help="Record this specific manual slider simulation to your SQLite logging history."):
     sim_details = {
         "scenario": "Parameter adjustment slider run",
         "transport_reduction_pct": sim_transport_reduction,
@@ -158,9 +167,9 @@ st.markdown("---")
 st.subheader("🤖 Ask our Simulation Agent")
 st.write("Enter a description of what lifestyle change you want to simulate. The AI agent will model the emissions decrease, compute the feasibility, and explain the financial impacts.")
 
-ai_query = st.text_input("Example: 'What if I replace my petrol car commutes with the metro twice per week and switch to vegan food?'")
+ai_query = st.text_input("Example: 'What if I replace my petrol car commutes with the metro twice per week and switch to vegan food?'", help="Describe your simulated changes in plain language.")
 
-if st.button("🔮 Run AI What-If Simulation"):
+if st.button("🔮 Run AI What-If Simulation", help="Invoke the simulation agent to analyze your what-if text description."):
     if ai_query:
         with st.spinner("Invoking Scenario Simulator Agent..."):
             current_profile = {
@@ -183,7 +192,7 @@ if st.button("🔮 Run AI What-If Simulation"):
                         <h4>🌍 Simulation Summary</h4>
                         <p><strong>Current footprint:</strong> {res_sim.current_emissions:,.1f} kg CO2</p>
                         <p><strong>Simulated footprint:</strong> {res_sim.simulated_emissions:,.1f} kg CO2</p>
-                        <p><strong>Total Reduction:</strong> <span style="color:#38ef7d;font-weight:700;">{res_sim.reduction_percentage:.1f}%</span></p>
+                        <p><strong>Total Reduction:</strong> <span style="color:#11998e;font-weight:700;">{res_sim.reduction_percentage:.1f}%</span></p>
                         <p><strong>Feasibility:</strong> {res_sim.feasibility}</p>
                     </div>
                 """, unsafe_allow_html=True)

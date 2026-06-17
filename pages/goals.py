@@ -26,17 +26,34 @@ if not latest:
 with st.form("new_goal_form"):
     category = st.selectbox(
         "Goal Category",
-        ["overall", "transportation", "electricity", "food", "shopping"]
+        ["overall", "transportation", "electricity", "food", "shopping"],
+        help="Select which carbon emission category you want to target with this goal."
     )
     
-    target_reduction_pct = st.slider("Target Carbon Reduction (%)", 5.0, 50.0, 15.0, step=1.0)
+    target_reduction_pct = st.slider(
+        "Target Carbon Reduction (%)", 
+        5.0, 50.0, 15.0, step=1.0,
+        help="Select the percentage of carbon emissions you plan to reduce."
+    )
     
     # Target date
-    target_date_val = st.date_input("Target Date", value=date(2027, 6, 17))
+    target_date_val = st.date_input(
+        "Target Date", 
+        value=date(2027, 6, 17),
+        help="Choose the deadline date to achieve this carbon reduction."
+    )
     
-    description = st.text_input("Goal Description", placeholder="e.g., Use metro thrice weekly and replace incandescent bulbs with LEDs.")
+    description = st.text_input(
+        "Goal Description", 
+        placeholder="e.g., Use metro thrice weekly and replace incandescent bulbs with LEDs.",
+        help="Describe the specific action steps you will take to meet this goal."
+    )
     
-    submit_goal = st.form_submit_button("🎯 Set Reduction Goal", type="primary")
+    submit_goal = st.form_submit_button(
+        "🎯 Set Reduction Goal", 
+        type="primary",
+        help="Save this carbon reduction target goal to your profile tracker."
+    )
     
     if submit_goal:
         # Determine current value based on latest assessment
@@ -131,10 +148,10 @@ if goals:
         st.markdown("### 🎉 Achieved Goals")
         for g in completed_goals:
             st.markdown(f"""
-                <div class="card" style="border: 1px solid #38ef7d; background-color: rgba(56,239,125,0.05); margin-bottom: 10px;">
-                    <h4 style="color: #38ef7d; margin: 0;">✅ {g['category'].upper()} REDUCTION - COMPLETED</h4>
+                <div class="card" style="border: 1px solid #11998e; background-color: rgba(17,153,142,0.05); margin-bottom: 10px;">
+                    <h4 style="color: #11998e; margin: 0;">✅ {g['category'].upper()} REDUCTION - COMPLETED</h4>
                     <p style="margin: 4px 0;">{g['description']}</p>
-                    <span style="font-size: 0.8rem; color: #888;">Target Date: {g['target_date']}</span>
+                    <span style="font-size: 0.8rem; color: var(--text-color); opacity: 0.75;">Target Date: {g['target_date']}</span>
                 </div>
             """, unsafe_allow_html=True)
 else:

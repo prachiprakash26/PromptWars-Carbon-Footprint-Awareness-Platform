@@ -33,28 +33,28 @@ with tab_trans:
     st.markdown("### Weekly Travel Habits")
     st.write("Input the average distance (in kilometers) you travel each week by vehicle type:")
     
-    transport_weekly_km["petrol_car"] = st.slider("Petrol Car (km/week)", 0, 1000, 100)
-    transport_weekly_km["diesel_car"] = st.slider("Diesel Car (km/week)", 0, 1000, 0)
-    transport_weekly_km["electric_car"] = st.slider("Electric Car (km/week)", 0, 1000, 0)
-    transport_weekly_km["hybrid_car"] = st.slider("Hybrid Car (km/week)", 0, 1000, 0)
-    transport_weekly_km["motorcycle"] = st.slider("Motorcycle/Scooter (km/week)", 0, 500, 20)
-    transport_weekly_km["bus"] = st.slider("Bus (km/week)", 0, 500, 10)
-    transport_weekly_km["train"] = st.slider("Local/National Train (km/week)", 0, 500, 0)
-    transport_weekly_km["metro"] = st.slider("Metro/Subway (km/week)", 0, 500, 30)
+    transport_weekly_km["petrol_car"] = st.slider("Petrol Car (km/week)", 0, 1000, 100, help="Average weekly kilometers driven in a petrol vehicle.")
+    transport_weekly_km["diesel_car"] = st.slider("Diesel Car (km/week)", 0, 1000, 0, help="Average weekly kilometers driven in a diesel vehicle.")
+    transport_weekly_km["electric_car"] = st.slider("Electric Car (km/week)", 0, 1000, 0, help="Average weekly kilometers driven in an electric vehicle (EV).")
+    transport_weekly_km["hybrid_car"] = st.slider("Hybrid Car (km/week)", 0, 1000, 0, help="Average weekly kilometers driven in a hybrid gasoline-electric vehicle.")
+    transport_weekly_km["motorcycle"] = st.slider("Motorcycle/Scooter (km/week)", 0, 500, 20, help="Average weekly kilometers driven on a two-wheeler.")
+    transport_weekly_km["bus"] = st.slider("Bus (km/week)", 0, 500, 10, help="Average weekly passenger-kilometers traveled by bus.")
+    transport_weekly_km["train"] = st.slider("Local/National Train (km/week)", 0, 500, 0, help="Average weekly passenger-kilometers traveled by national rail.")
+    transport_weekly_km["metro"] = st.slider("Metro/Subway (km/week)", 0, 500, 30, help="Average weekly passenger-kilometers traveled by metro transit.")
 
 with tab_flights:
     st.markdown("### Annual Flight Habits")
     st.write("Input the total distance (in kilometers) you fly annually:")
     
-    flights_annual_km["domestic"] = st.number_input("Domestic Flights (km/year)", min_value=0, max_value=50000, value=1000, step=500)
-    flights_annual_km["international"] = st.number_input("International Flights (km/year)", min_value=0, max_value=200000, value=2000, step=1000)
+    flights_annual_km["domestic"] = st.number_input("Domestic Flights (km/year)", min_value=0, max_value=50000, value=1000, step=500, help="Total distance flown on short-haul domestic flights annually.")
+    flights_annual_km["international"] = st.number_input("International Flights (km/year)", min_value=0, max_value=200000, value=2000, step=1000, help="Total distance flown on long-haul international flights annually.")
 
 with tab_electric:
     st.markdown("### Electricity & Clean Energy")
     st.write("Input your monthly electricity metrics and clean energy shares:")
     
-    electricity_monthly_kwh = st.number_input("Electricity Consumption (kWh/month)", min_value=0, max_value=5000, value=200, step=10)
-    electricity_solar_pct = st.slider("Solar Power Share (% of total electricity)", 0, 100, 0)
+    electricity_monthly_kwh = st.number_input("Electricity Consumption (kWh/month)", min_value=0, max_value=5000, value=200, step=10, help="Monthly electricity usage in kilowatt-hours as shown on your power bill.")
+    electricity_solar_pct = st.slider("Solar Power Share (% of total electricity)", 0, 100, 0, help="Percentage of electricity sourced from clean residential solar panels.")
 
 with tab_food:
     st.markdown("### Diet & Food Habits")
@@ -70,20 +70,21 @@ with tab_food:
     food_diet_type = st.radio(
         "Primary Diet Type",
         options=list(diet_options.keys()),
-        format_func=lambda x: diet_options[x]
+        format_func=lambda x: diet_options[x],
+        help="Select the diet option that best describes your daily food intake profile."
     )
 
 with tab_shop:
     st.markdown("### Shopping & Purchasing Habits")
     st.write("Input the number of new items you purchase annually:")
     
-    shopping_items_annual["clothing"] = st.slider("New Clothing Items (items/year)", 0, 100, 15)
-    shopping_items_annual["electronics"] = st.slider("New Electronics (phones, laptops, TVs/year)", 0, 10, 2)
-    shopping_items_annual["household"] = st.slider("New Household Items (furniture, appliances/year)", 0, 50, 10)
+    shopping_items_annual["clothing"] = st.slider("New Clothing Items (items/year)", 0, 100, 15, help="Number of new apparel items purchased annually.")
+    shopping_items_annual["electronics"] = st.slider("New Electronics (phones, laptops, TVs/year)", 0, 10, 2, help="Number of new consumer electronic devices purchased annually.")
+    shopping_items_annual["household"] = st.slider("New Household Items (furniture, appliances/year)", 0, 50, 10, help="Number of new home appliances or household items purchased annually.")
 
 # Trigger Calculation
 st.markdown("---")
-if st.button("📊 Calculate & Log Footprint", type="primary"):
+if st.button("📊 Calculate & Log Footprint", type="primary", help="Execute emissions calculations and save this assessment to your profile database."):
     input_data = {
         "transport_weekly_km": transport_weekly_km,
         "flights_annual_km": flights_annual_km,
