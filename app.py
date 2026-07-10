@@ -5,6 +5,10 @@ from dotenv import load_dotenv
 # Load env variables
 load_dotenv()
 
+# Streamlit Cloud support
+if "GEMINI_API_KEY" in st.secrets:
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+
 # Set page config
 st.set_page_config(
     page_title="CarbonMind AI - Sustainability Coach",
